@@ -3,8 +3,6 @@ containers:
   - name: ANALYSES
     path: ccmvumc_analyses_v2.1.sif
     source: docker://bud42/ccmvumc_analyses:v2.1
-  - name: BASH
-    path: bash_latest.sif
 requirements:
   walltime: 0-2
   memory: 8G
@@ -21,8 +19,11 @@ inputs:
               - resource: DATA
                 ftype: FILE
                 fmatch: space-flair_seg-lst.nii.gz,space-flair_desc-annotated_seg-lst.nii.gz
+pre:
+  type: singularity_exec
+  container: ANALYSES
+  args: bash /REPO/src/LST-AI/pre.sh
 command:
   type: singularity_exec
-  container: BASH
-  args: >-
-    bash -c "set -x;ls -ltrR /INPUTS"
+  container: ANALYSES
+  args: bash /REPO/src/LST-AI/main.sh
