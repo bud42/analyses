@@ -13,7 +13,7 @@ def _session_page(pdf, session_dir):
     flair_file = f'{session_dir}/FLAIR.nii.gz'
     seg_file = f'{session_dir}/space-flair_seg-lst.nii.gz'
     ann_file = f'{session_dir}/space-flair_desc-annotated_seg-lst.nii.gz'
-    title_size = 10
+    title_size = 9
 	#annotated_lesion_stats.csv  
 	#lesion_stats.csv  
 
@@ -26,6 +26,7 @@ def _session_page(pdf, session_dir):
         return 
 
     # Make a letter paper size figure with 6 plots in 1 column
+    print(f'subplots:{session}')
     fig, ax = plt.subplots(6, 1, figsize=(8.5,11))
 
     # Show ID in title
@@ -42,6 +43,7 @@ def _session_page(pdf, session_dir):
     )
 
     # Plot labels on MRI 3-plane
+    print(f'plot:1:{session}')
     disp = plot_roi(
         seg_file,
         bg_img=flair_file,
@@ -57,6 +59,7 @@ def _session_page(pdf, session_dir):
     cut_coords = disp.cut_coords
 
     # Plot MRI only with same 3-plane coords
+    print(f'plot:2:{session}')
     disp = plot_anat(
         flair_file,
         draw_cross=False,
@@ -69,6 +72,7 @@ def _session_page(pdf, session_dir):
     disp.title('MRI only', size=title_size)
 
     # Plot annotated labels on MRI
+    print(f'plot:3:{session}')
     disp = plot_roi(
         ann_file,
         bg_img=flair_file,
@@ -92,6 +96,7 @@ def _session_page(pdf, session_dir):
     ]
 
     # Plot MRI only axial slices
+    print(f'plot:4:{session}')
     disp = plot_anat(
         flair_file,
         draw_cross=False,
@@ -105,6 +110,7 @@ def _session_page(pdf, session_dir):
     disp.title('MRI only', size=title_size)
 
     # Plot labels on MRI 3-plane
+    print(f'plot:5:{session}')
     disp = plot_roi(
         seg_file,
         bg_img=flair_file,
@@ -119,6 +125,7 @@ def _session_page(pdf, session_dir):
     disp.title('LST-AI labels / FLAIR', size=title_size)
 
     # Plot annotated labels on MRI axial slices
+    print(f'plot:6:{session}')
     disp = plot_roi(
         ann_file,
         bg_img=flair_file,
@@ -133,6 +140,8 @@ def _session_page(pdf, session_dir):
     disp.title('LST-AI annotated labels / FLAIR', size=title_size)
 
     # Put page number in footer
+    print(f'footer:{session}')
+
     fig.text(0.5, 0.05, f'Page {pdf.get_pagecount() + 1}', ha='center', fontsize=8, color='gray')
 
     # Finish
