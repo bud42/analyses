@@ -3,6 +3,8 @@ containers:
   - name: ANALYSES
     path: ccmvumc_analyses_v2.1.sif
     source: docker://bud42/ccmvumc_analyses:v2.1
+  - name: BASH
+    path: bash_latest.sif
 requirements:
   walltime: 0-2
   memory: 8G
