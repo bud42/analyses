@@ -1,0 +1,26 @@
+---
+containers:
+  - name: ANALYSES
+    path: ccmvumc_analyses_v2.1.sif
+    source: docker://bud42/ccmvumc_analyses:v2.1
+requirements:
+  walltime: 0-2
+  memory: 8G
+inputs:
+  xnat:
+    subjects:
+      sessions:
+        - scans:
+          - types: FLAIR
+            nifti: FLAIR.nii.gz
+          assessors:
+          - types: LST-AI_v1
+            resources:
+              - resource: DATA
+                ftype: FILE
+                fmatch: space-flair_seg-lst.nii.gz,space-flair_desc-annotated_seg-lst.nii.gz
+command:
+  type: singularity_exec
+  container: BASH
+  args: >-
+    bash -c "set -x;ls -ltrR /INPUTS"
