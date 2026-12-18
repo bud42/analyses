@@ -1,0 +1,3 @@
+mkdir -p /OUTPUTS/SUBJECTS
+
+python -u /REPO/src/MIDT/prep.py /INPUTS /OUTPUTS/SUBJECTS
