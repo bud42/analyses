@@ -10,7 +10,7 @@ from nilearn.datasets import fetch_atlas_schaefer_2018
 from nilearn.image import load_img, math_img, new_img_like
 from nilearn.maskers import NiftiMasker
 
-from params import CUT_COORDS, COLORMAP, ROIS, TITLE, TITLE_SIZE
+from params import CUT_COORDS, COLORMAP, TITLE, TITLE_SIZE
 
 
 #BETA_Subject00X_Condition00Y_Source00Z.nii

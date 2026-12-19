@@ -2,6 +2,6 @@ python -u /REPO/src/MIDT/finish_first_level.py /INPUTS /OUTPUTS
 
 python -u /REPO/src/MIDT/run_second_level.py \
 /OUTPUTS \
-"~/DAXROOTDIR/projects/D3/DAX/D3_covariates_2026-12-16.csv"
+/vast/som/taylorlab/projects/D3/DAX/D3_covariates_2026-12-16.csv
 
 echo "ALL DONE!"
