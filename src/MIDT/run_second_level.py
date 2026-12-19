@@ -26,19 +26,6 @@ def _load_covariates(filename):
     return df
 
 
-def _load_cytokines(filename):
-    # Check for covariates file
-    if not os.path.exists(filename):
-        raise Exception('cytokines excel file not found')
-
-    print(f'loading excel:{filename}')
-    df = pd.read_excel(filename)
-
-    df = df[['ID', 'Site', 'CRP_2', 'InflamScoreLN', 'InflamLNHighLowMed']]
-
-    return df
-
-
 def _run(subjects_dir, group_dir, roi_dir):
     print(subjects_dir)
     print(group_dir)
@@ -192,7 +179,7 @@ def glm_reports(subjects_dir, group_dir, df):
         _glm_report(df, cmaps, report_file)
 
 
-def main(root_dir, covariates_file, cytokines_file):
+def main(root_dir, covariates_file):
     subjects_dir = os.path.join(root_dir, 'SUBJECTS')
     group_dir = os.path.join(root_dir, 'GROUP')
     roi_dir = os.path.join(root_dir, 'ROIS')
@@ -200,8 +187,6 @@ def main(root_dir, covariates_file, cytokines_file):
     _run(subjects_dir, group_dir, roi_dir)
 
     df = _load_covariates(covariates_file)
-
-    df = pd.merge(df, _load_cytokines(cytokines_file))
 
     glm_reports(subjects_dir, group_dir, df)
 
@@ -211,6 +196,5 @@ if __name__ == '__main__':
 
     outdir = sys.argv[1]
     covariates_file = sys.argv[2]
-    cytokines_file = sys.argv[3]
 
-    main(outdir, covariates_file, cytokines_file)
+    main(outdir, covariates_file)
