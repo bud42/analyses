@@ -19,9 +19,9 @@ def _load_covariates(filename):
     if not os.path.exists(filename):
         raise Exception('no csv file, cannot run covars')
 
-    # Load covariates from .tsv file to pandas dataframe
+    # Load covariates from .csv file to pandas dataframe
     print(f'loading csv:{filename}')
-    df = pd.read_csv(filename, sep='\t')
+    df = pd.read_csv(filename)
 
     return df
 
