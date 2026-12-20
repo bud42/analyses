@@ -118,7 +118,6 @@ def _glm_report(df, images, filename):
     group_all, group_all_key = pd.factorize(df['GROUP'])
     hilo_all, hilo_all_key = pd.factorize(df['InflamLNHighLowMed'])
     crp2_all, crp2_all_key = pd.factorize(df['CRP_2'])
-    score_all, score_all_key = pd.factorize(df['InflamScoreLN'])
 
     subject_count = len(df)
     df['AGE'] = df['AGE'].astype(float)
@@ -128,7 +127,6 @@ def _glm_report(df, images, filename):
         "GROUP": group_all,
         "InflamLNHighLowMed": hilo_all,
         "CRP_2": crp2_all,
-        "InflamScoreLN": score_all,
         "intercept": [1] * subject_count,
     })
 
@@ -141,7 +139,7 @@ def _glm_report(df, images, filename):
     print('generate_report() with contrasts')
 
     report = second_level_model.generate_report(
-        contrasts=["AGE", "GROUP", "SEX", "InflamLNHighLowMed", "CRP_2", "InflamScoreLN"],
+        contrasts=["AGE", "GROUP", "SEX", "InflamLNHighLowMed", "CRP_2"],
         two_sided=True,
     )
 
