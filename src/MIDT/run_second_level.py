@@ -158,20 +158,25 @@ def glm_reports(subjects_dir, group_dir, df):
     for i in range(_contrast_count()):
         cid = str(i+1)
         report_file = f'{group_dir}/covars_contrast{cid}_report.html'
+        print(f'{report_file=}')
 
         # Get Baseline only *a
         cmaps = sorted(glob(f'{subjects_dir}/*/*a/conn_project/results/firstlevel/SBC_01/contrast{cid}.nii.gz'))
+        print(cmaps)
         if len(cmaps) == 0:
             print(f'no cmaps found for contrast:{cid}')
             return
 
         # Filter covars to only subjects with images
         image_subjects = [x.split('/')[-7] for x in cmaps]
-        df = df[df["ID"].isin(image_subjects)]
+        print(f'{image_subjects=}')
+        df = df[df["ID"].astype(str).isin(image_subjects)]
 
         # Filter images to only subjects with all covars
         covar_subjects = df.ID.unique()
+        print(f'{covar_subjects=}')
         cmaps = [x for x in cmaps if x.split('/')[-7] in covar_subjects]
+        print(f'{cmaps=}')
 
         # Make report of filtered images with corresponding dataframe
         _glm_report(df, cmaps, report_file)
@@ -185,6 +190,7 @@ def main(root_dir, covariates_file):
     _run(subjects_dir, group_dir, roi_dir)
 
     df = _load_covariates(covariates_file)
+    print(df)
 
     glm_reports(subjects_dir, group_dir, df)
 
