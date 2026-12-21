@@ -23,6 +23,8 @@ def _load_covariates(filename):
     print(f'loading csv:{filename}')
     df = pd.read_csv(filename)
 
+    df['ID'] = df['ID'].astype(str)
+
     return df
 
 
@@ -169,12 +171,10 @@ def glm_reports(subjects_dir, group_dir, df):
 
         # Filter covars to only subjects with images
         image_subjects = [x.split('/')[-7] for x in cmaps]
-        print(f'{image_subjects=}')
-        df = df[df["ID"].astype(str).isin(image_subjects)]
+        df = df[df['ID'].isin(image_subjects)]
 
         # Filter images to only subjects with all covars
         covar_subjects = df.ID.unique()
-        print(f'{covar_subjects=}')
         cmaps = [x for x in cmaps if x.split('/')[-7] in covar_subjects]
         print(f'{cmaps=}')
 
@@ -190,7 +190,6 @@ def main(root_dir, covariates_file):
     _run(subjects_dir, group_dir, roi_dir)
 
     df = _load_covariates(covariates_file)
-    print(df)
 
     glm_reports(subjects_dir, group_dir, df)
 
