@@ -164,7 +164,6 @@ def glm_reports(subjects_dir, group_dir, df):
 
         # Get Baseline only *a
         cmaps = sorted(glob(f'{subjects_dir}/*/*a/conn_project/results/firstlevel/SBC_01/contrast{cid}.nii.gz'))
-        print(cmaps)
         if len(cmaps) == 0:
             print(f'no cmaps found for contrast:{cid}')
             return
@@ -176,7 +175,6 @@ def glm_reports(subjects_dir, group_dir, df):
         # Filter images to only subjects with all covars
         covar_subjects = df.ID.unique()
         cmaps = [x for x in cmaps if x.split('/')[-7] in covar_subjects]
-        print(f'{cmaps=}')
 
         # Make report of filtered images with corresponding dataframe
         _glm_report(df, cmaps, report_file)
